@@ -13,7 +13,7 @@ model = None
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global model
-    # int8 on CPU keeps memory and time reasonable on the VM
+   
     model = WhisperModel(MODEL_SIZE, device="cpu", compute_type="int8")
     yield
 
