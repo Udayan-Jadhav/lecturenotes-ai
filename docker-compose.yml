@@ -1,0 +1,25 @@
+services:
+  web:
+    build: ./web
+    ports:
+      - "${WEB_PORT:-8501}:8501"
+    environment:
+      - TRANSCRIBER_URL=http://transcriber:8001
+      - SUMMARIZER_URL=http://summarizer:8002
+    depends_on:
+      - transcriber
+      - summarizer
+
+  transcriber:
+    build: ./transcriber
+    environment:
+      - WHISPER_MODEL=${WHISPER_MODEL:-base}
+    volumes:
+      - whisper-models:/root/.cache   # keeps the downloaded model between restarts
+
+  summarizer:
+    build: ./summarizer
+    env_file: .env                      # holds GEMINI_API_KEY and GEMINI_MODEL
+
+volumes:
+  whisper-models:

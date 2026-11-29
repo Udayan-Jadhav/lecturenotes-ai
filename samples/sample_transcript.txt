@@ -1,0 +1,1 @@
+Today we covered virtual machines, containers and live migration. A virtual machine runs a full operating system on a hypervisor. Containers share the host kernel, so they start faster and use less memory. Live migration moves a running VM to another physical host with only a very short pause, so users barely notice.
