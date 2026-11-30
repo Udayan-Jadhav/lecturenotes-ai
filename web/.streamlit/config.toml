@@ -1,0 +1,12 @@
+# Light theme, Poppins font (loaded from Google Fonts), navy text, blue accent
+[theme]
+base = "light"
+font = "Poppins:https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+primaryColor = "#2563eb"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f6fb"
+textColor = "#1e293b"
+baseRadius = "medium"
+
+[client]
+toolbarMode = "minimal"

@@ -1,0 +1,91 @@
+/* Page width and top spacing */
+.block-container { max-width: 860px; padding-top: 2.5rem; }
+
+/* Gradient banner */
+.hero { background: linear-gradient(120deg, #1d4ed8, #7c3aed); border-radius: 18px;
+        padding: 1.8rem 2rem; margin-bottom: 1rem; box-shadow: 0 10px 30px rgba(79,70,229,.25); }
+.hero h1 { color: #fff; font-size: 2.6rem; padding: 0 0 .3rem 0; }
+.hero p { color: #e0e7ff; font-size: 1.1rem; margin: 0; }
+.steps span { display: inline-block; background: rgba(255,255,255,.18); color: #fff;
+    font-size: .85rem; font-weight: 600; border-radius: 999px; padding: .25rem .8rem;
+    margin: .9rem .4rem 0 0; }
+
+h3 { color: #14285a; }
+
+/* Summary card with a blue left edge */
+.st-key-summary { background: #f3f6fb; border-left: 5px solid #2563eb;
+                  border-radius: 10px; padding: 1rem 1.25rem; }
+
+/* Timing numbers */
+[data-testid="stMetric"] { background: #f8fafc; border: 1px solid #e2e8f0;
+                           border-radius: 10px; padding: .6rem 1rem; }
+[data-testid="stMetricValue"] { color: #14285a; font-size: 1.6rem; }
+
+/* Sidebar diagram */
+.side-title { font-weight: 700; font-size: 1.15rem; color: #14285a; margin-bottom: .6rem; }
+.vm { border: 2px dashed #93a8e8; border-radius: 14px; padding: .7rem; }
+.vm-label { font-size: .75rem; font-weight: 600; color: #4f5f8f; margin-bottom: .5rem; }
+.node { background: #fff; border: 1px solid #dbe3f4; border-radius: 10px; padding: .55rem .7rem; }
+.node b { color: #14285a; font-size: .95rem; }
+.node small { display: block; color: #64748b; }
+.light { float: right; font-size: .75rem; font-weight: 600; }
+.light.on { color: #15803d; }
+.light.off { color: #b91c1c; }
+.arrow { text-align: center; color: #7c8fd0; font-weight: 700; line-height: 1.4; }
+
+/* Numbered key point cards */
+.point { display: flex; gap: .9rem; align-items: center; border-radius: 12px;
+         padding: .8rem 1rem; margin-bottom: .6rem; border: 1px solid transparent; color: #1e293b; }
+.point span { flex: 0 0 2rem; height: 2rem; border-radius: 50%; color: #fff; font-weight: 700;
+              display: flex; align-items: center; justify-content: center; }
+.c0 { background: #eff6ff; } .c0 span { background: #2563eb; }
+.c1 { background: #f5f3ff; } .c1 span { background: #7c3aed; }
+.c2 { background: #ecfeff; } .c2 span { background: #0e7490; }
+.c3 { background: #fdf2f8; } .c3 span { background: #be185d; }
+
+/* Background: soft colour glows over a faint dot pattern */
+.stApp {
+    background-color: #f5f7ff;
+    background-image:
+        radial-gradient(circle at 1px 1px, rgba(79,70,229,.16) 1px, transparent 0),
+        radial-gradient(circle at 88% 8%, rgba(124,58,237,.22), transparent 34%),
+        radial-gradient(circle at 30% 92%, rgba(37,99,235,.20), transparent 38%),
+        radial-gradient(circle at 96% 78%, rgba(236,72,153,.14), transparent 30%);
+    background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%;
+    background-attachment: fixed;
+}
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stSidebar"] { background: linear-gradient(180deg, #eef2ff, #f5f3ff); }
+
+/* White cards so content stands out from the background */
+[data-testid="stFileUploaderDropzone"], [data-testid="stMetric"], .st-key-summary {
+    background: #fff; box-shadow: 0 6px 20px rgba(30,41,89,.08);
+}
+.point { box-shadow: 0 4px 14px rgba(30,41,89,.07); }
+
+.st-key-transcript { background: #fff; box-shadow: 0 6px 20px rgba(30,41,89,.08); }
+
+/* Bigger, easier to read from a few steps away */
+html { font-size: 18px; }
+.block-container { max-width: 960px; }
+.hero h1 { font-size: 3.4rem; }
+.hero p { font-size: 1.35rem; }
+.steps span { font-size: 1rem; padding: .35rem 1rem; }
+[data-testid="stWidgetLabel"] p { font-size: 1.2rem; font-weight: 700; }
+.stButton button { min-height: 3.4rem; }
+.stButton button p { font-size: 1.3rem; font-weight: 700; }
+[data-testid="stMetricLabel"] p { font-size: 1.05rem; }
+[data-testid="stMetricValue"] { font-size: 2.4rem; font-weight: 700; }
+.stTabs [data-baseweb="tab"] p, .stTabs button[role="tab"] p { font-size: 1.25rem; font-weight: 700; }
+.st-key-summary p { font-size: 1.3rem; line-height: 1.7; }
+.point div { font-size: 1.2rem; }
+.st-key-transcript [data-testid="stText"] { font-size: 1.1rem; }
+.node b { font-size: 1.05rem; }
+.node small { font-size: .85rem; }
+
+/* Tab labels */
+[data-testid="stTab"] p, [role="tab"] p { font-size: 1.3rem; font-weight: 700; }
+[data-testid="stTab"], [role="tab"] { padding-right: .8rem; height: 3rem; }
+
+/* Status light on its own line so it never crowds the service name */
+.light { float: none; display: block; }

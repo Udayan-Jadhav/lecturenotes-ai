@@ -1,6 +1,8 @@
 """LectureNotes AI web app: upload audio -> transcript -> summary and key points."""
+import html
 import os
 import time
+from pathlib import Path
 
 import requests
 import streamlit as st
@@ -8,6 +10,16 @@ import streamlit as st
 TRANSCRIBER_URL = os.getenv("TRANSCRIBER_URL", "http://transcriber:8001")
 SUMMARIZER_URL = os.getenv("SUMMARIZER_URL", "http://summarizer:8002")
 MOCK = os.getenv("MOCK", "0") == "1"  # MOCK=1 returns fake results, for testing alone
+CSS = (Path(__file__).parent / "style.css").read_text()
+
+# Fixed page header (never put uploaded or service text into this HTML)
+HEADER = """
+<div class="hero">
+  <h1>🎓 LectureNotes AI</h1>
+  <p>Upload a lecture recording to get a transcript, a summary and key points.</p>
+  <div class="steps"><span>1 · Upload</span><span>2 · Transcribe with Whisper</span><span>3 · Summarize with Gemini</span></div>
+</div>
+"""
 
 
 def post(url, **kwargs):
@@ -55,31 +67,69 @@ def run_step(service, message, func, arg):
     st.stop()
 
 
-st.title("LectureNotes AI")
-st.write("Upload a lecture recording to get a transcript, a summary and key points.")
+def is_up(url):
+    """True if the service answers GET /health (None in mock mode: no status light)."""
+    if MOCK:
+        return None
+    try:
+        return requests.get(f"{url}/health", timeout=2).ok
+    except requests.RequestException:
+        return False
+
+
+def node(icon, name, detail, up=None):
+    """One box in the sidebar diagram; up=None means no status light."""
+    light = "" if up is None else (
+        f'<span class="light {"on" if up else "off"}">● {"online" if up else "offline"}</span>')
+    return f'<div class="node"><b>{icon} {name}</b>{light}<small>{detail}</small></div>'
+
+
+def sidebar():
+    arrow = '<div class="arrow">↓</div>'
+    st.html('<div class="side-title">How it works</div><div class="vm">'
+            '<div class="vm-label">One Google Cloud VM · Docker Compose</div>'
+            + node("🖥️", "Web app", "Streamlit · coordinates the steps") + arrow
+            + node("🎙️", "Transcriber", "Whisper · audio to text", is_up(TRANSCRIBER_URL)) + arrow
+            + node("🧠", "Summarizer", "FastAPI · calls Gemini", is_up(SUMMARIZER_URL))
+            + '</div>' + arrow
+            + node("✨", "Gemini API", "Google-managed (PaaS)"))
+
+
+st.set_page_config(page_title="LectureNotes AI", page_icon="🎓")
+st.html(f"<style>{CSS}</style>")
+st.markdown(HEADER, unsafe_allow_html=True)
+with st.sidebar:
+    sidebar()
 if MOCK:
     st.warning("Mock mode: the results below are fake test data.")
 
 audio = st.file_uploader("Lecture recording", type=["mp3", "wav", "m4a"])
 
-if audio and st.button("Process"):
+if audio and st.button("✨ Process lecture", type="primary", width="stretch"):
     t = run_step("Transcriber", "Transcribing... (this can take a few minutes)",
                  transcribe, audio)
 
-    # Show the transcript right away, so it stays on screen if summarizing fails
-    st.subheader("Transcript")
-    with st.container(height=250):
-        st.text(t["text"])
-    st.caption(f"Audio length: {t['audio_seconds']:.0f} s · "
-               f"Transcription took {t['processing_seconds']:.1f} s")
+    left, right = st.columns(2)
+    left.metric("Audio length", f"{t['audio_seconds']:.0f} s")
+    right.metric("Transcription time", f"{t['processing_seconds']:.1f} s")
+    summary_tab, points_tab, transcript_tab = st.tabs(
+        ["📌 Summary", "🔑 Key points", "📝 Transcript"])
 
-    s = run_step("Summarizer", "Summarizing...", summarize, t["text"])
+    # Fill the transcript first, so it is there even if summarizing fails
+    with transcript_tab:
+        with st.container(height=320, key="transcript"):
+            st.text(t["text"])
 
-    st.subheader("Summary")
-    st.write(s["summary"])
+    s = run_step("Summarizer", "Summarizing... (the transcript tab is ready)",
+                 summarize, t["text"])
 
-    st.subheader("Key points")
-    for point in s["key_points"]:
-        st.markdown(f"- {point}")
+    with summary_tab:
+        with st.container(key="summary"):
+            st.write(s["summary"])
+        st.metric("Summary time", f"{s['processing_seconds']:.1f} s")
 
-    st.caption(f"Summary took {s['processing_seconds']:.1f} s")
+    with points_tab:
+        # escape() stops service text being treated as HTML
+        st.html("".join(
+            f'<div class="point c{i % 4}"><span>{i + 1}</span><div>{html.escape(str(p))}</div></div>'
+            for i, p in enumerate(s["key_points"])))
